@@ -1,0 +1,31 @@
+import random
+
+def juego_adivinanza():
+    # El programa elige un número secreto al azar entre 1 y 100
+    numero_secreto = random.randint(1, 100)
+    intentos = 0
+    gano = False
+
+    print("==========================================")
+    print("¡Bienvenido al juego de adivinar el número!")
+    print("Pensé un número entre 1 y 100. ¿Podrás adivinarlo?")
+    print("==========================================")
+
+    # El bucle se repite mientras el jugador no haya ganado
+    while not gano:
+        # Pedimos el número y sumamos un intento
+        suposicion = int(input("Ingresá tu número: "))
+        intentos += 1
+
+        # Comparamos el número del usuario con el número secreto
+        if suposicion < numero_secreto:
+            print(" ¡No! El número secreto es MÁS ALTO.")
+        elif suposicion > numero_secreto:
+            print(" ¡No! El número secreto es MÁS BAJO.")
+        else:
+            gano = True
+            print(f"\n ¡EXCELENTE! Adivinaste el número ({numero_secreto}).")
+            print(f" Te tomó {intentos} intentos lograrlo.")
+
+# Esta línea ejecuta el juego
+juego_adivinanza()
